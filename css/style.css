@@ -13,6 +13,9 @@
   --sombra-cartao: 0 8px 24px rgba(29, 54, 75, 0.05);
   --raio-cartao: 1rem;
   --fonte-principal: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --humor-calmo: #4A90E2;
+  --humor-ansioso: #F1C40F;
+  --humor-motivado: #2ECC71;
 }
 
 * {
@@ -582,4 +585,154 @@ select.input-field {
 .chat-messages {
     overflow-y: auto;
     scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   CARDS DE RESUMO SEMANAL (Semana 6 - Integração com Design System Global)
+   ========================================================================== */
+
+.resumo-semanal {
+  margin-bottom: 2rem;
+}
+
+.resumo-semanal__cabecalho {
+  margin-bottom: 1.25rem;
+}
+
+.resumo-semanal__titulo {
+  color: var(--cor-primaria);
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.resumo-semanal__subtitulo {
+  color: #546E7A;
+  font-size: 0.95rem;
+}
+
+.resumo-semanal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.stat-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border-top: 4px solid var(--cor-primaria);
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(44, 62, 80, 0.14);
+}
+
+/* Variações semânticas da escala de humor */
+.stat-card--calmo {
+  border-top-color: var(--humor-calmo);
+}
+
+.stat-card--motivado {
+  border-top-color: var(--humor-motivado);
+}
+
+.stat-card--ansioso {
+  border-top-color: var(--humor-ansioso);
+}
+
+.stat-card__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-card__rotulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #546E7A;
+}
+
+.stat-card__badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-primaria);
+}
+
+.stat-card__indicador {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.stat-card__indicador--calmo { background-color: var(--humor-calmo); }
+.stat-card__indicador--motivado { background-color: var(--humor-motivado); }
+.stat-card__indicador--ansioso { background-color: var(--humor-ansioso); }
+
+.stat-card__valor {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0.25rem 0 0.6rem;
+}
+
+.stat-card__valor small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #607D8B;
+}
+
+.stat-card__detalhe {
+  font-size: 0.9rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.6rem;
+}
+
+/* Barra de progresso em CSS puro (sem JS) */
+.stat-card__barra {
+  width: 100%;
+  height: 8px;
+  background-color: var(--cor-fundo);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+
+.stat-card__preenchimento {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.stat-card__preenchimento--secundaria { background-color: var(--cor-secundaria); }
+.stat-card__preenchimento--motivado { background-color: var(--humor-motivado); }
+
+.stat-card__legenda {
+  font-size: 0.82rem;
+  color: #607D8B;
+  margin: 0;
+}
+
+.stat-card__link {
+  color: var(--cor-secundaria);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stat-card__link:hover,
+.stat-card__link:focus {
+  text-decoration: underline;
 }
