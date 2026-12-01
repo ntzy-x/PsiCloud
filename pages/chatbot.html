@@ -23,6 +23,7 @@
     }
 
     .chat-topbar-inner,
+    .banner-suporte-urgente,
     .chat-container,
     .chat-footer {
       width: min(1040px, calc(100% - 2rem));
@@ -80,8 +81,60 @@
       color: var(--cor-primaria, #2C3E50);
     }
 
+    .banner-suporte-urgente {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 0.9rem;
+      border: 1px solid #F3C677;
+      background: #FFFBEB;
+      color: #5C3D0A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .banner-suporte-urgente__texto {
+      max-width: 640px;
+    }
+
+    .banner-suporte-urgente__titulo {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .banner-suporte-urgente__texto p {
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .banner-suporte-urgente__acoes {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .banner-suporte-urgente__link {
+      display: inline-block;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.55rem;
+      background: #92400E;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.18s ease;
+    }
+
+    .banner-suporte-urgente__link:hover,
+    .banner-suporte-urgente__link:focus-visible {
+      background: #78350F;
+    }
+
     .chat-container {
-      padding-block: 2rem 2.5rem;
+      padding-block: 1.25rem 2.5rem;
       display: grid;
       gap: 1.25rem;
     }
@@ -131,6 +184,15 @@
       gap: 1.25rem;
     }
 
+    .mood-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
     .mood-section h2,
     .prompts-section h2 {
       font-size: 0.95rem;
@@ -138,10 +200,20 @@
       margin-bottom: 0.65rem;
     }
 
+    .mood-header h2 {
+      margin-bottom: 0;
+    }
+
     .mood-options {
       display: flex;
       gap: 0.6rem;
       flex-wrap: wrap;
+    }
+
+    .mood-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .mood-chip {
@@ -159,10 +231,21 @@
       transition: all 0.18s ease;
     }
 
-    .mood-chip:hover,
-    .mood-chip:focus-visible {
+    .mood-chip:hover {
       border-color: var(--cor-secundaria, #4A90E2);
       background: #EAF2FB;
+    }
+
+    .mood-input:focus-visible + .mood-chip {
+      outline: 3px solid rgba(74, 144, 226, 0.35);
+      outline-offset: 2px;
+      border-color: var(--cor-secundaria, #4A90E2);
+    }
+
+    .mood-input:checked + .mood-chip {
+      background: var(--cor-secundaria, #4A90E2);
+      border-color: var(--cor-secundaria, #4A90E2);
+      color: var(--cor-branco, #FFFFFF);
     }
 
     .conversation-thread {
@@ -208,7 +291,6 @@
       margin-bottom: 0.25rem;
     }
 
-    /* Respostas demonstrativas via :target sem JavaScript */
     .simulated-exchange {
       display: none;
       flex-direction: column;
@@ -217,6 +299,14 @@
 
     .simulated-exchange:target {
       display: flex;
+    }
+
+    .reset-link {
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #245B78;
+      text-decoration: underline;
     }
 
     .prompt-links {
@@ -267,6 +357,33 @@
       border-color: var(--cor-secundaria, #4A90E2);
     }
 
+    .chat-submit {
+      padding: 0.75rem 1.2rem;
+      border: none;
+      border-radius: 0.65rem;
+      background: var(--cor-secundaria, #4A90E2);
+      color: var(--cor-branco, #FFFFFF);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .chat-submit:hover,
+    .chat-submit:focus-visible {
+      background: #357ABD;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
     .chat-notice {
       font-size: 0.8rem;
       color: #64748B;
@@ -295,7 +412,7 @@
     }
   </style>
 </head>
-<body>
+<body id="topo-conversa">
   <header class="chat-topbar">
     <div class="chat-topbar-inner">
       <a class="brand" href="../index.html" aria-label="PsiCloud - página inicial">
@@ -312,29 +429,27 @@
     </div>
   </header>
 
-  <aside class="banner-suporte-urgente"
-       aria-labelledby="titulo-suporte-urgente">
-  <div class="banner-suporte-urgente__texto">
-    <strong class="banner-suporte-urgente__titulo"
-            id="titulo-suporte-urgente">
-      Precisa de ajuda agora?
-    </strong>
-    <p>
-      Em risco imediato à saúde ou à vida, ligue para o SAMU 192.
-      Para conversar e receber apoio emocional gratuitamente, ligue
-      para o CVV 188, disponível 24 horas.
-    </p>
-  </div>
+  <aside class="banner-suporte-urgente" aria-labelledby="titulo-suporte-urgente">
+    <div class="banner-suporte-urgente__texto">
+      <strong class="banner-suporte-urgente__titulo" id="titulo-suporte-urgente">
+        Precisa de ajuda agora?
+      </strong>
+      <p>
+        Em risco imediato à saúde ou à vida, ligue para o SAMU 192.
+        Para conversar e receber apoio emocional gratuitamente, ligue
+        para o CVV 188, disponível 24 horas.
+      </p>
+    </div>
 
-  <nav class="banner-suporte-urgente__acoes" aria-label="Contatos de apoio">
-    <a class="banner-suporte-urgente__link" href="tel:192">
-      Ligar para o SAMU · 192
-    </a>
-    <a class="banner-suporte-urgente__link" href="tel:188">
-      Ligar para o CVV · 188
-    </a>
-  </nav>
-</aside>
+    <nav class="banner-suporte-urgente__acoes" aria-label="Contatos de apoio">
+      <a class="banner-suporte-urgente__link" href="tel:192">
+        Ligar para o SAMU · 192
+      </a>
+      <a class="banner-suporte-urgente__link" href="tel:188">
+        Ligar para o CVV · 188
+      </a>
+    </nav>
+  </aside>
 
   <main class="chat-container">
     <section class="chat-header" aria-labelledby="chat-title">
@@ -347,14 +462,28 @@
 
     <section class="chat-panel" aria-label="Conversa e seleção de humor">
       <div class="mood-section">
-        <h2>Como você está se sentindo hoje?</h2>
-        <div class="mood-options" role="group" aria-label="Seleção de estado emocional">
-          <button type="button" class="mood-chip">😌 Calmo</button>
-          <button type="button" class="mood-chip">🙂 Bem</button>
-          <button type="button" class="mood-chip">😓 Sobrecarregado</button>
-          <button type="button" class="mood-chip">😟 Ansioso</button>
-          <button type="button" class="mood-chip">😴 Cansado</button>
+        <div class="mood-header">
+          <h2>Como você está se sentindo hoje?</h2>
         </div>
+
+        <form action="#topo-conversa" method="get">
+          <div class="mood-options" role="radiogroup" aria-label="Seleção de estado emocional">
+            <input class="mood-input" type="radio" name="humor" id="humor-calmo" value="calmo">
+            <label class="mood-chip" for="humor-calmo">😌 Calmo</label>
+
+            <input class="mood-input" type="radio" name="humor" id="humor-bem" value="bem">
+            <label class="mood-chip" for="humor-bem">🙂 Bem</label>
+
+            <input class="mood-input" type="radio" name="humor" id="humor-sobrecarregado" value="sobrecarregado">
+            <label class="mood-chip" for="humor-sobrecarregado">😓 Sobrecarregado</label>
+
+            <input class="mood-input" type="radio" name="humor" id="humor-ansioso" value="ansioso">
+            <label class="mood-chip" for="humor-ansioso">😟 Ansioso</label>
+
+            <input class="mood-input" type="radio" name="humor" id="humor-cansado" value="cansado">
+            <label class="mood-chip" for="humor-cansado">😴 Cansado</label>
+          </div>
+        </form>
       </div>
 
       <div class="conversation-thread" aria-live="polite">
@@ -373,6 +502,7 @@
             <span class="message-label">PsiCloud</span>
             É compreensível sentir pressão em períodos de avaliação. Uma pausa curta de respiração pode ajudar agora, e você também pode solicitar um horário na aba de agendamento.
           </article>
+          <a class="reset-link" href="#topo-conversa">Ocultar resposta simulada</a>
         </div>
 
         <!-- Troca demonstrativa 2 -->
@@ -385,6 +515,7 @@
             <span class="message-label">PsiCloud</span>
             Você pode acessar a tela de agendamento no menu superior para visualizar a disponibilidade demonstrativa e conhecer o fluxo de atendimento.
           </article>
+          <a class="reset-link" href="#topo-conversa">Ocultar resposta simulada</a>
         </div>
 
         <!-- Troca demonstrativa 3 -->
@@ -397,11 +528,12 @@
             <span class="message-label">PsiCloud</span>
             Evitar telas nos minutos finais antes de dormir, definir um horário limite de estudo e separar pausas reais costumam ajudar a recuperar o foco.
           </article>
+          <a class="reset-link" href="#topo-conversa">Ocultar resposta simulada</a>
         </div>
       </div>
 
       <div class="prompts-section">
-        <h2>Simular uma pergunta rápida (CSS :target)</h2>
+        <h2>Perguntas rápidas</h2>
         <div class="prompt-links">
           <a class="prompt-link" href="#fluxo-ansiedade">“Estou sentindo ansiedade com as provas...”</a>
           <a class="prompt-link" href="#fluxo-agendamento">“Como funciona para marcar uma conversa?”</a>
@@ -417,7 +549,7 @@
           type="text"
           placeholder="Escreva uma mensagem demonstrativa (sem envio real de dados)..."
         >
-        <button type="submit" class="btn-primary">Simular envio</button>
+        <button type="submit" class="chat-submit">Simular envio</button>
       </form>
 
       <p class="chat-notice">
@@ -431,4 +563,4 @@
   </footer>
 </body>
   </html>
-          
+  
